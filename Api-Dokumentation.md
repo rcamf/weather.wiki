@@ -95,7 +95,7 @@ Http Header | Typ | notwendig
 | - | - | -
 Authorization | Bearer | optional
 #### Antwort
-Bei Erfolg ist der Statuscode der Antwort 200. Außerdem enthält die Antwort ein Array von Wetterstationobjekten.
+Bei Erfolg ist der Statuscode der Antwort 200. Außerdem enthält die Antwort ein Array von Endpointobjekten.
 
 ### Wetterstation denen ein Benutzer folgt
 #### Anfrage
@@ -110,5 +110,94 @@ Http Header | Typ | notwendig
 | - | - | -
 Authorization | Bearer | optional
 #### Antwort
-Bei Erfolg antwortet die Api mit Statuscode 200 und einem Array von Wetterstationobjekten.
+Bei Erfolg antwortet die Api mit Statuscode 200 und einem Array von Endpointobjekten.
 
+### Einer Wetterstation folgen
+#### Anfrage
+```http
+POST http://localhost:8080/users/:user/subscriptions
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | notwendig
+#### Antwort
+Die Api antwortet mit Statuscode 204.
+
+### Einer Wetterstation entfolgen
+#### Anfrage 
+```http
+DELETE http://localhost:8080/users/:user/subscriptions
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | notwendig
+#### Antwort
+Die Api antwortet mit Statuscode 204.
+
+### Alle öffentlichen Benutzer denen ein Benutzer folgt
+#### Anfrage
+```http
+GET http://localhost:8080/users/:user/following
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
+#### Antwort
+Die Api antwortet mit Statuscode 200 und einem Array von Userobjekten.
+
+### Folge einem Benutzer
+#### Anfrage
+```http
+POST http://localhost:8080/users/:user/following
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | notwendig
+#### Antwort
+Die Api antwortet mit Statuscode 201.
+
+### Entfolge einem Benutzer
+#### Anfrage
+```http
+DELETE http://localhost:8080/users/:user/following
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | notwendig
+#### Antwort
+Die Api antwortet mit Statuscode 200.
+
+### Alle öffentlichen Benutzer die einem Benutzer folgen
+#### Anfrage
+```http
+GET http://localhost:8080/users/:user/followers
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
+#### Antwort
+Die Api antwortet mit Statuscode 200 und einem Array von Userobjekten.
