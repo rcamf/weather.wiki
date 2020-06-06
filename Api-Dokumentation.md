@@ -1,15 +1,16 @@
 Die Api ist in drei wesentliche Teile unterteilt. Die verschiedenen Teile decken die Authentifizierung, die Benutzer und die Wetterstationen ab. 
 
+# Endpunktreferenz
 ## Authentifizierung
 ### Login
 #### Anfrage
 ```http
 POST http://localhost:8080/auth/login
 ```
-JSON Body Parameter | type | required
-- | - | -
-username | string | required
-password | string | required
+JSON Body Parameter | Typ | notwendig
+| - | - | -
+username | string | notwendig
+password | string | notwendig
 #### Antwort
 Bei erfolgreichem Login wird der Statuscode 200 zurückgegeben und die Antwort enthält ein Userobjekt.
 
@@ -18,13 +19,13 @@ Bei erfolgreichem Login wird der Statuscode 200 zurückgegeben und die Antwort e
 ```http
 POST http://localhost:8080/auth/signup
 ```
-JSON Body Parameter | type | required
-- | - | -
-username | string | required
+JSON Body Parameter | Typ | notwendig
+| - | - | -
+username | string | notwendig
 name | string | optional
 surname | string | optional
-email | string | required
-password | string | required
+email | string | notwendig
+password | string | notwendig
 ### Antwort
 Bei erfolgreicher Registrierung wird der Statuscode 200 zurückgegeben und die Antwort enthält ein Userobjekt
 
@@ -34,17 +35,80 @@ Bei erfolgreicher Registrierung wird der Statuscode 200 zurückgegeben und die A
 ```http
 GET http://localhost:8080/users
 ```
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
 #### Antwort
 Bei Erfolg wird mit Statuscode 200 und einem Array mit Userobjekten geantwortet.
 
-## Benutzer
 ### Ein Benutzer
 #### Anfrage
 ```http
 GET http://localhost:8080/users/:user
 ```
-Route Parameter | type | required
-- | - | -
-user | username | required
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
 #### Antwort
 Wenn der Benutzer existiert und öffentlich ist, wird mit Statuscode 200 und einem Userobjekt geantwortet.
+
+### Profil ändern
+#### Anfrage
+```http
+PUT http://localhost:8080/users/:user
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | notwendig
+
+JSON Body Parameter | Typ | notwendig
+| - | - | -
+type | 'profile' oder 'password' | notwendig
+name | string | notwendig für Typ 'profile'
+surname | string | notwendig für Typ 'profile'
+username | string | notwendig für Typ 'profile'
+email | string | notwendig für Typ 'profile'
+public | boolean | notwendig für Typ 'profile'
+password | string | notwendig für Typ 'password'
+old_password | string | notwendig für Typ 'password'
+#### Antwort
+Bei Erfolg wird mit Statuscode 201 geantwortet. Wurde das Profil geändert enthält die Antwort ein Userobjekt.
+
+### Wetterstationen eines Benutzer
+#### Anfrage
+```http
+GET http://localhost:8080/users/:user/endpoints
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
+#### Antwort
+Bei Erfolg ist der Statuscode der Antwort 200. Außerdem enthält die Antwort ein Array von Wetterstationobjekten.
+
+### Wetterstation denen ein Benutzer folgt
+#### Anfrage
+```http
+GET http://localhost:8080/users/:user/subscriptions
+```
+Route Parameter | Typ | notwendig
+| - | - | -
+user | username | notwendig
+
+Http Header | Typ | notwendig
+| - | - | -
+Authorization | Bearer | optional
+#### Antwort
+Bei Erfolg antwortet die Api mit Statuscode 200 und einem Array von Wetterstationobjekten.
+
