@@ -1,3 +1,5 @@
+1. [Endpunktreferenz](#endpunktrefernz)
+2. [Typen](#typen)
 Die Api ist in drei wesentliche Teile unterteilt. Die verschiedenen Teile decken die Authentifizierung, die Benutzer und die Wetterstationen ab. 
 
 # Endpunktreferenz
@@ -305,7 +307,7 @@ Route Parameter | Typ | notwendig
 | - | - | -
 endpoint | enpoint_id | notwendig
 #### Antwort
-Die Api antwortet mit Statuscode 200 und einem Array von WeatherDataobjekten.
+Die Api antwortet mit Statuscode 200 und einem Array von [WeatherDataobjekten](#weatherdata).
 
 # Typen
 ## Endpoint
